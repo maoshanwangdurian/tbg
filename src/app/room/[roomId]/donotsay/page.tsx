@@ -3,12 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { User, MicOff } from "lucide-react";
 
-const players = [
-  { id: 1, name: 'You', avatar: `https://i.pravatar.cc/150?u=a042581f4e29026704d` },
-  { id: 2, name: 'Ben', avatar: `https://i.pravatar.cc/150?u=a042581f4e29026704e` },
-  { id: 3, name: 'Cathy', avatar: `https://i.pravatar.cc/150?u=a042581f4e29026704f` },
-  { id: 4, name: 'Dana', avatar: `https://i.pravatar.cc/150?u=a042581f4e29026704a` },
-];
+const players = [{ id: 1, name: 'You', avatar: `https://i.pravatar.cc/150?u=a042581f4e29026704d` }];
 
 const forbiddenWords: { [key: number]: string } = {
   1: "Basically",

@@ -1,14 +1,10 @@
+"use client";
+
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { User, HelpCircle } from "lucide-react";
-
-const players = [
-  { id: 1, name: 'You', avatar: `https://i.pravatar.cc/150?u=a042581f4e29026704d` },
-  { id: 2, name: 'Ben', avatar: `https://i.pravatar.cc/150?u=a042581f4e29026704e` },
-  { id: 3, name: 'Cathy', avatar: `https://i.pravatar.cc/150?u=a042581f4e29026704f` },
-  { id: 4, name: 'Dana', avatar: `https://i.pravatar.cc/150?u=a042581f4e29026704a` },
-];
+import { useState, useEffect } from 'react';
 
 const characters: { [key: number]: string } = {
   1: "Albert Einstein",
@@ -17,9 +13,22 @@ const characters: { [key: number]: string } = {
   4: "Wonder Woman"
 };
 
+const [players, setPlayers] = useState<Player[]>([]);
 const currentUser = players[0];
+interface Player {
+  id: number;
+  name: string;
+  avatar: string;
+}
 
 export default function WhoAmIPage() {
+  useEffect(() => {
+    fetch('/api/players')
+      .then(res => res.json())
+      .then(data => setPlayers(data))
+      .catch(err => console.error("Error fetching players:", err));
+  }, []);
+
   return (
     <div className="flex-1 flex flex-col p-4 md:p-6 gap-6">
       <div className="text-center">
